@@ -123,7 +123,15 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        response = requests.post(
+            WEBHOOK,
+            json={
+                "content": "🎉 사운즈라이크 봇 테스트 성공! 디스코드 연결 완료!"
+            },
+            timeout=25
+        )
+        response.raise_for_status()
+        print("디스코드 테스트 알림 전송 성공!")
     except Exception as exc:
         print(f"오류: {exc}", file=sys.stderr)
         raise
